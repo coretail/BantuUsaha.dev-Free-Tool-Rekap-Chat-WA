@@ -189,6 +189,7 @@ export function OrderTable({
                 <span>Tanggal:</span>
                 <input
                   type="date"
+                  name="orderDate"
                   value={order.orderDate}
                   onChange={(e) =>
                     handleFieldChange(orderIndex, order, {
@@ -218,6 +219,7 @@ export function OrderTable({
                 </span>
                 <input
                   type="text"
+                  name="customerName"
                   value={order.customerName}
                   onChange={(e) =>
                     handleFieldChange(orderIndex, order, {
@@ -235,6 +237,7 @@ export function OrderTable({
                 </span>
                 <input
                   type="text"
+                  name="customerPhone"
                   value={order.customerPhone}
                   onChange={(e) =>
                     handleFieldChange(orderIndex, order, {
@@ -252,6 +255,7 @@ export function OrderTable({
                 </span>
                 <input
                   type="text"
+                  name="customerAddress"
                   value={order.customerAddress}
                   onChange={(e) =>
                     handleFieldChange(orderIndex, order, {
@@ -269,6 +273,7 @@ export function OrderTable({
                 </span>
                 <input
                   type="text"
+                  name="notes"
                   value={order.notes}
                   onChange={(e) =>
                     handleFieldChange(orderIndex, order, {
@@ -328,6 +333,7 @@ export function OrderTable({
                               ) : null}
                               <input
                                 type="text"
+                                name="itemName"
                                 aria-label="Nama item"
                                 value={item.name}
                                 onChange={(e) =>
@@ -347,6 +353,7 @@ export function OrderTable({
                           <td className="px-2 py-2">
                             <input
                               type="number"
+                              name="itemQty"
                               min={0}
                               step={1}
                               aria-label="Qty"
@@ -364,6 +371,7 @@ export function OrderTable({
                           <td className="px-2 py-2">
                             <input
                               type="text"
+                              name="itemUnit"
                               aria-label="Satuan"
                               value={item.unit ?? ''}
                               onChange={(e) =>
@@ -379,6 +387,7 @@ export function OrderTable({
                           <td className="px-2 py-2">
                             <input
                               type="number"
+                              name="itemUnitPrice"
                               min={0}
                               step={500}
                               aria-label="Harga satuan"
@@ -440,6 +449,7 @@ export function OrderTable({
                   </span>
                   <input
                     type="number"
+                    name="shippingFee"
                     min={0}
                     step={1000}
                     value={order.shippingFee || ''}
@@ -459,6 +469,7 @@ export function OrderTable({
                   </span>
                   <input
                     type="number"
+                    name="discountAmount"
                     min={0}
                     step={1000}
                     value={order.discountAmount || ''}
@@ -479,6 +490,7 @@ export function OrderTable({
                   </span>
                   <input
                     type="number"
+                    name="paidAmount"
                     min={0}
                     step={1000}
                     value={order.paidAmount || ''}
@@ -498,6 +510,7 @@ export function OrderTable({
                   </span>
                   <input
                     type="text"
+                    name="paymentMethod"
                     value={order.paymentMethod ?? ''}
                     onChange={(e) =>
                       handleFieldChange(orderIndex, order, {

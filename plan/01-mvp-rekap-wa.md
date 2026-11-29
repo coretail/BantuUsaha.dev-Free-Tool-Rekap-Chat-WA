@@ -63,10 +63,10 @@ Tujuan: Membangun web app 100% client-side untuk mengubah copy-paste chat order 
 ## Fase 5: Polish UX, Soft CTA & Deploy Vercel
 - **Tujuan:** Memastikan aplikasi siap dibagikan ke grup Facebook UMKM, TDA Bogor, dan bio IG `@bantuusaha.dev`.
 - **Tugas:**
-  - [ ] Tambahkan banner CTA halus di bagian bawah halaman yang mengarah ke `https://bantuusahadev.vercel.app` (konsultasi dashboard/otomasi custom tanpa biaya bulanan).
-  - [ ] Audit responsivitas mobile (tombol tidak bertumpuk, tabel bisa di-scroll horizontal dengan rapi, tidak ada overflow).
-  - [ ] Cek tab Network browser: pastikan **0 request** yang mengirim isi chat/order ke server eksternal.
-  - [ ] Tulis `README.md` singkat (tujuan tool, screenshot/fitur, cara menjalankan lokal & test).
+  - [x] Tambahkan banner CTA halus di bagian bawah halaman yang mengarah ke `https://bantuusahadev.vercel.app` (konsultasi dashboard/otomasi custom tanpa biaya bulanan).
+  - [x] Audit responsivitas mobile (tombol tidak bertumpuk, tabel bisa di-scroll horizontal dengan rapi, tidak ada overflow).
+  - [x] Cek tab Network browser: pastikan **0 request** yang mengirim isi chat/order ke server eksternal.
+  - [x] Tulis `README.md` singkat (tujuan tool, screenshot/fitur, cara menjalankan lokal & test).
   - [ ] Deploy statis ke Vercel dan tambahkan link dari landing page `bantuusahadev.vercel.app`.
 - **File terdampak:** `src/App.tsx`, `README.md`, `index.html` (meta title & description SEO).
 - **Kriteria selesai:** Aplikasi live di URL publik Vercel, `scripts/check.bat` hijau 100%, dan seluruh alur utama berjalan mulus di HP maupun desktop.

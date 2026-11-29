@@ -118,7 +118,40 @@ export default function App() {
         />
 
         <ExportBar orders={orders} storeProfile={storeProfile} />
+
+        <aside className="rounded-xl border border-slate-800 bg-[#0B192C] p-5 text-white shadow-sm">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <span className="inline-block rounded-md bg-[#38BDF8]/15 px-2 py-0.5 text-[11px] font-semibold text-[#38BDF8]">
+                BantuUsaha.dev
+              </span>
+              <h2 className="text-base font-bold text-white">
+                Butuh dashboard omzet atau otomasi custom untuk usaha Anda?
+              </h2>
+              <p className="text-xs leading-relaxed text-slate-300">
+                Kami bantu UMKM membangun sistem web &amp; otomasi ringan sesuai
+                alur kerja tim Anda — sekali buat, tanpa biaya langganan
+                bulanan.
+              </p>
+            </div>
+            <a
+              href="https://bantuusahadev.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#38BDF8] px-4 py-2.5 text-xs font-bold text-[#0B192C] transition-colors hover:bg-sky-300"
+            >
+              Konsultasi di BantuUsaha.dev →
+            </a>
+          </div>
+        </aside>
       </main>
+
+      <footer className="border-t border-slate-200 bg-white py-4">
+        <div className="mx-auto max-w-5xl px-4 text-center text-xs text-slate-500">
+          Tool gratis untuk UMKM Indonesia • 100% berjalan di browser Anda
+          tanpa backend.
+        </div>
+      </footer>
     </div>
   );
 }

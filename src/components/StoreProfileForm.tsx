@@ -73,6 +73,7 @@ export function StoreProfileForm({ profile, onChange }: StoreProfileFormProps) {
               </span>
               <input
                 type="text"
+                name="storeName"
                 value={profile.storeName}
                 onChange={(e) => updateField('storeName', e.target.value)}
                 placeholder="Contoh: Dapur Bu Sari"
@@ -86,6 +87,7 @@ export function StoreProfileForm({ profile, onChange }: StoreProfileFormProps) {
               </span>
               <input
                 type="text"
+                name="storePhone"
                 value={profile.phone}
                 onChange={(e) => updateField('phone', e.target.value)}
                 placeholder="Contoh: 0812-3456-7890"
@@ -99,6 +101,7 @@ export function StoreProfileForm({ profile, onChange }: StoreProfileFormProps) {
               </span>
               <input
                 type="text"
+                name="storeAddress"
                 value={profile.address ?? ''}
                 onChange={(e) => updateField('address', e.target.value)}
                 placeholder="Contoh: Jl. Pajajaran No. 12, Bogor"
@@ -112,6 +115,7 @@ export function StoreProfileForm({ profile, onChange }: StoreProfileFormProps) {
               </span>
               <input
                 type="text"
+                name="storePaymentInfo"
                 value={profile.paymentInfo ?? ''}
                 onChange={(e) => updateField('paymentInfo', e.target.value)}
                 placeholder="Contoh: BCA 1234567890 a.n. Sari Dewi"
