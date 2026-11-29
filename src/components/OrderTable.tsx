@@ -1,4 +1,10 @@
-import type { OrderItem, ParsedOrder } from '../parser';
+import { useState } from 'react';
+import {
+  copyTextToClipboard,
+  exportOrdersToPdf,
+  formatOrderWaSummary,
+} from '../exporters';
+import type { OrderItem, ParsedOrder, StoreProfile } from '../parser';
 import {
   createBlankItem,
   formatRupiah,
@@ -7,6 +13,7 @@ import {
 
 interface OrderTableProps {
   orders: ParsedOrder[];
+  storeProfile?: StoreProfile;
   onUpdateOrder: (index: number, updated: ParsedOrder) => void;
 }
 
@@ -17,7 +24,14 @@ function parseNonNegativeInt(rawValue: string): number {
   return parsed;
 }
 
-export function OrderTable({ orders, onUpdateOrder }: OrderTableProps) {
+export function OrderTable({
+  orders,
+  storeProfile,
+  onUpdateOrder,
+}: OrderTableProps) {
+  const [copiedOrderId, setCopiedOrderId] = useState<string | null>(null);
+  const [pdfBusyOrderId, setPdfBusyOrderId] = useState<string | null>(null);
+
   if (orders.length === 0) {
     return (
       <section className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
@@ -130,6 +144,45 @@ export function OrderTable({ orders, onUpdateOrder }: OrderTableProps) {
                 <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-[#0B192C]">
                   {order.invoiceNumber}
                 </span>
+                {orders.length > 1 ? (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={pdfBusyOrderId === order.id}
+                      onClick={async () => {
+                        setPdfBusyOrderId(order.id);
+                        try {
+                          await exportOrdersToPdf([order], storeProfile);
+                        } finally {
+                          setPdfBusyOrderId(null);
+                        }
+                      }}
+                      className="rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0B192C] transition-colors hover:bg-slate-50 disabled:opacity-50"
+                    >
+                      {pdfBusyOrderId === order.id ? 'PDF...' : 'PDF'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const text = formatOrderWaSummary(order, storeProfile);
+                        const ok = await copyTextToClipboard(text);
+                        if (ok) {
+                          setCopiedOrderId(order.id);
+                          window.setTimeout(
+                            () =>
+                              setCopiedOrderId((cur) =>
+                                cur === order.id ? null : cur,
+                              ),
+                            2000,
+                          );
+                        }
+                      }}
+                      className="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-[#0B192C] transition-colors hover:bg-sky-100"
+                    >
+                      {copiedOrderId === order.id ? 'Tersalin!' : 'Salin WA'}
+                    </button>
+                  </div>
+                ) : null}
               </div>
 
               <label className="flex items-center gap-2 text-xs text-slate-600">

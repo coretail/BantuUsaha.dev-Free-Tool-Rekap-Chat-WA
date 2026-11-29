@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChatInputPanel } from './components/ChatInputPanel';
+import { ExportBar } from './components/ExportBar';
 import { OrderTable } from './components/OrderTable';
 import { StoreProfileForm } from './components/StoreProfileForm';
 import { parseOrders } from './parser';
@@ -110,7 +111,13 @@ export default function App() {
           onReparse={handleReparse}
         />
 
-        <OrderTable orders={orders} onUpdateOrder={handleUpdateOrder} />
+        <OrderTable
+          orders={orders}
+          storeProfile={storeProfile}
+          onUpdateOrder={handleUpdateOrder}
+        />
+
+        <ExportBar orders={orders} storeProfile={storeProfile} />
       </main>
     </div>
   );

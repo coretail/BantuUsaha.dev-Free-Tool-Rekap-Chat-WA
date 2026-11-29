@@ -49,11 +49,11 @@ Tujuan: Membangun web app 100% client-side untuk mengubah copy-paste chat order 
 ## Fase 4: Exporter (PDF, Excel/CSV Aman, & Salin Ringkasan WA)
 - **Tujuan:** Menghasilkan 3 output siap pakai UMKM dengan proteksi keamanan formula injection dan unit test untuk modul exporter.
 - **Tugas:**
-  - [ ] Implementasikan `src/exporters/sanitize.ts` untuk sanitasi CSV/Excel formula injection (prefix `'` untuk sel teks berawalan `=`, `+`, `-`, `@`, `\t`, `\r`) dan formatter Rupiah (`Intl.NumberFormat('id-ID')`).
-  - [ ] Implementasikan `src/exporters/exportSpreadsheet.ts` untuk download `.xlsx` dan `.csv` dengan kolom nominal bertipe numerik murni agar siap `=SUM(...)` di Excel.
-  - [ ] Implementasikan `src/exporters/formatWaSummary.ts` untuk menghasilkan teks balasan konfirmasi order rapi (item, subtotal, ongkir, diskon, total, DP/sisa bayar, info transfer toko) + tombol salin 1 klik.
-  - [ ] Implementasikan `src/exporters/exportPdf.ts` (atau komponen nota print-ready + `jspdf`) untuk download Nota/Invoice PDF rapi dengan nomor invoice, detail toko, tabel item, total, dan footer sopan *"Dibuat gratis dengan BantuUsaha.dev"*.
-  - [ ] Tulis unit test untuk sanitasi formula injection, format teks WA, dan struktur baris spreadsheet di `tests/exporters.test.ts`.
+  - [x] Implementasikan `src/exporters/sanitize.ts` untuk sanitasi CSV/Excel formula injection (prefix `'` untuk sel teks berawalan `=`, `+`, `-`, `@`, `\t`, atau `\r`) dan formatter Rupiah (`Intl.NumberFormat('id-ID')`).
+  - [x] Implementasikan `src/exporters/exportSpreadsheet.ts` untuk download `.xlsx` dan `.csv` dengan kolom nominal bertipe numerik murni agar siap `=SUM(...)` di Excel.
+  - [x] Implementasikan `src/exporters/formatWaSummary.ts` untuk menghasilkan teks balasan konfirmasi order rapi (item, subtotal, ongkir, diskon, total, DP/sisa bayar, info transfer toko) + tombol salin 1 klik.
+  - [x] Implementasikan `src/exporters/exportPdf.ts` (atau komponen nota print-ready + `jspdf`) untuk download Nota/Invoice PDF rapi dengan nomor invoice, detail toko, tabel item, total, dan footer sopan *"Dibuat gratis dengan BantuUsaha.dev"*.
+  - [x] Tulis unit test untuk sanitasi formula injection, format teks WA, dan struktur baris spreadsheet di `tests/exporters.test.ts`.
 - **File terdampak:** `src/exporters/sanitize.ts`, `src/exporters/exportSpreadsheet.ts`, `src/exporters/formatWaSummary.ts`, `src/exporters/exportPdf.ts`, `tests/exporters.test.ts`, `docs/YYYY-MM-DD-dependencies.md` (catat alasan library PDF/XLSX).
 - **Kriteria selesai:** Ketiga tombol export (PDF, Excel/CSV, Salin WA) bekerja mulus untuk single maupun batch order, dan seluruh test sanitasi lulus.
 - **Verifikasi:** Jalankan `scripts/check.bat`, buka file `.xlsx`/`.csv` hasil export di Excel/Sheets untuk pastikan rumus `=SUM(...)` jalan & input `=cmd|...` aman, serta cek tampilan PDF hasil download.
