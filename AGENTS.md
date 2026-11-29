@@ -14,6 +14,7 @@ Root: `<repo-root>` (contoh: `F:\bantuusaha-rekap-wa`)
 | Modul parser murni (tanpa UI) | `src/parser/` |
 | Exporter (PDF, XLSX/CSV, teks WA) | `src/exporters/` |
 | Komponen UI | `src/components/` |
+| Utilitas tipis (localStorage, format, kalkulasi) | `src/utils/` |
 | Unit test (Vitest) | `tests/` |
 | Skrip pengecekan | `scripts/check.bat` (atau `npm run check`) |
 
