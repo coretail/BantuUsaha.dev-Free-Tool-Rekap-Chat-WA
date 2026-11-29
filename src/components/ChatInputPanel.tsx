@@ -158,6 +158,8 @@ export function ChatInputPanel({
 
       <div className="mt-3">
         <textarea
+          name="rawChatInput"
+          aria-label="Teks chat order WhatsApp"
           rows={7}
           value={rawText}
           onChange={(e) => onRawTextChange(e.target.value)}
