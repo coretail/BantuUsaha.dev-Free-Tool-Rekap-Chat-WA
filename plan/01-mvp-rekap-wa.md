@@ -22,11 +22,11 @@ Tujuan: Membangun web app 100% client-side untuk mengubah copy-paste chat order 
 ## Fase 2: Core Parser Murni & 15 Unit Test Vitest
 - **Tujuan:** Menyelesaikan seluruh logika parsing chat WA Indonesia sebagai pure functions deterministik di `src/parser/` sebelum menyentuh UI.
 - **Tugas:**
-  - [ ] Definisikan seluruh tipe data (`StoreProfile`, `OrderItem`, `ParsedOrder`) di `src/parser/types.ts`.
-  - [ ] Implementasikan `src/parser/price.ts` untuk normalisasi harga Indonesia (`rb`, `ribu`, `k`, `jt`, `Rp 25.000,-`, desimal `12,5rb`/`12.5k`) sambil mengabaikan satuan ukuran (`kg`, `km`, `ml`, `gr`, `4R`).
-  - [ ] Implementasikan `src/parser/preprocess.ts` untuk pembersihan timestamp WA Web/Android, ekstraksi fallback pengirim, dan pemecahan mode batch (`---` / `===` / header `Nama:` berulang).
-  - [ ] Implementasikan `src/parser/parseOrder.ts` sesuai pipeline 5 tahap: masking nomor HP lebih dulu, ekstraksi metadata berlabel, deteksi baris item & inline koma, disambiguasi `@unitPrice` vs `=subtotal`, proteksi angka ukuran produk & nomor rumah/kode pos, serta kalkulasi total & array `warnings`.
-  - [ ] Tulis seluruh 15 test case wajib (sesuai bagian 6 `docs/spec-rekap-chat-wa.md`) di `tests/parser.test.ts`.
+  - [x] Definisikan seluruh tipe data (`StoreProfile`, `OrderItem`, `ParsedOrder`) di `src/parser/types.ts`.
+  - [x] Implementasikan `src/parser/price.ts` untuk normalisasi harga Indonesia (`rb`, `ribu`, `k`, `jt`, `Rp 25.000,-`, desimal `12,5rb`/`12.5k`) sambil mengabaikan satuan ukuran (`kg`, `km`, `ml`, `gr`, `4R`).
+  - [x] Implementasikan `src/parser/preprocess.ts` untuk pembersihan timestamp WA Web/Android, ekstraksi fallback pengirim, dan pemecahan mode batch (`---` / `===` / header `Nama:` berulang).
+  - [x] Implementasikan `src/parser/parseOrder.ts` sesuai pipeline 5 tahap: masking nomor HP lebih dulu, ekstraksi metadata berlabel, deteksi baris item & inline koma, disambiguasi `@unitPrice` vs `=subtotal`, proteksi angka ukuran produk & nomor rumah/kode pos, serta kalkulasi total & array `warnings`.
+  - [x] Tulis seluruh 15 test case wajib (sesuai bagian 6 `docs/spec-rekap-chat-wa.md`) di `tests/parser.test.ts`.
 - **File terdampak:** `src/parser/types.ts`, `src/parser/price.ts`, `src/parser/preprocess.ts`, `src/parser/parseOrder.ts`, `src/parser/index.ts`, `tests/parser.test.ts`.
 - **Kriteria selesai:** Seluruh 15+ test case parser lulus 100%, tidak ada impor DOM/`localStorage` di `src/parser/`, dan nol `any` di TypeScript.
 - **Verifikasi:** Jalankan `npx vitest run tests/parser.test.ts` lalu `scripts/check.bat`.
