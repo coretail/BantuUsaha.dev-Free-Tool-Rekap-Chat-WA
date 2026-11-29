@@ -1,18 +1,11 @@
 import type { OrderItem, ParsedOrder } from '../parser';
+export { formatRupiah } from '../exporters/sanitize';
 
 function sanitizeNonNegative(value: number): number {
   if (!Number.isFinite(value) || value < 0) {
     return 0;
   }
   return value;
-}
-
-/**
- * Formats an integer amount into Indonesian Rupiah display string.
- */
-export function formatRupiah(amount: number): string {
-  const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
-  return `Rp ${new Intl.NumberFormat('id-ID').format(safe)}`;
 }
 
 /**
