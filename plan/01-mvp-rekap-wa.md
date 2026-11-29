@@ -36,10 +36,10 @@ Tujuan: Membangun web app 100% client-side untuk mengubah copy-paste chat order 
 ## Fase 3: UI Input Chat WA, Tabel Editable & Profil Toko
 - **Tujuan:** Menghubungkan parser ke antarmuka 1 halaman yang simpel, cepat dipakai admin non-teknis, dan menyimpan profil toko secara lokal.
 - **Tugas:**
-  - [ ] Buat layout utama `src/App.tsx` dengan nuansa brand `BantuUsaha.dev` (navy `#0B192C` + cyan `#38BDF8` + kartu bersih) dan badge privasi *"100% Privat — Data tidak dikirim ke server"*.
-  - [ ] Buat `src/components/ChatInputPanel.tsx`: textarea paste chat WA, toggle mode **Single / Batch**, tombol **"Coba Data Contoh"** (dengan 2–3 preset chat UMKM realistis), dan tombol **"Bersihkan"**.
-  - [ ] Buat `src/components/OrderTable.tsx`: tampilkan hasil parsing per order, sorot kuning baris dengan `confidence: 'low'` atau `unitPrice === 0`, dukung edit langsung (nama, HP, alamat, nama item, qty, harga satuan, ongkir, diskon, DP), tambah/hapus baris item, dan hitung ulang subtotal/grand total secara instan.
-  - [ ] Buat `src/components/StoreProfileForm.tsx`: panel lipat untuk nama toko, no. WA, alamat, dan info transfer (tersimpan otomatis di `localStorage` via helper tipis).
+  - [x] Buat layout utama `src/App.tsx` dengan nuansa brand `BantuUsaha.dev` (navy `#0B192C` + cyan `#38BDF8` + kartu bersih) dan badge privasi *"100% Privat — Data tidak dikirim ke server"*.
+  - [x] Buat `src/components/ChatInputPanel.tsx`: textarea paste chat WA, toggle mode **Single / Batch**, tombol **"Coba Data Contoh"** (dengan 2–3 preset chat UMKM realistis), dan tombol **"Bersihkan"**.
+  - [x] Buat `src/components/OrderTable.tsx`: tampilkan hasil parsing per order, sorot kuning baris dengan `confidence: 'low'` atau `unitPrice === 0`, dukung edit langsung (nama, HP, alamat, nama item, qty, harga satuan, ongkir, diskon, DP), tambah/hapus baris item, dan hitung ulang subtotal/grand total secara instan.
+  - [x] Buat `src/components/StoreProfileForm.tsx`: panel lipat untuk nama toko, no. WA, alamat, dan info transfer (tersimpan otomatis di `localStorage` via helper tipis).
 - **File terdampak:** `src/App.tsx`, `src/components/ChatInputPanel.tsx`, `src/components/OrderTable.tsx`, `src/components/StoreProfileForm.tsx`, `src/utils/storage.ts`.
 - **Kriteria selesai:** Pengunjung dapat klik "Coba Data Contoh", melihat hasil parsing di tabel, mengedit qty/harga dengan total terhitung otomatis, dan profil toko tetap tersimpan setelah reload halaman.
 - **Verifikasi:** Jalankan `scripts/check.bat` + uji manual di browser desktop & tampilan mobile (`375px`).
