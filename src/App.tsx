@@ -135,12 +135,10 @@ export default function App() {
               </p>
             </div>
             <a
-              href="https://bantuusahadev.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="https://bantuusaha-dev.netlify.app/"
               className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#38BDF8] px-4 py-2.5 text-xs font-bold text-[#0B192C] transition-colors hover:bg-sky-300"
             >
-              Konsultasi di BantuUsaha.dev →
+              Kembali ke BantuUsaha.dev →
             </a>
           </div>
         </aside>
